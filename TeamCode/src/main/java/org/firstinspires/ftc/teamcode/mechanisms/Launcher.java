@@ -47,7 +47,7 @@ public class Launcher {
     }
 
     public void setPIDFCoefficients(DcMotor.RunMode runMode, PIDFCoefficients pidfCoefficients) {
-        launcher.setPIDFCoefficients(runMode, pidfCoefficients);
+        launcher.setPIDFCoefficients(runMode,pidfCoefficients);
     }
 
 

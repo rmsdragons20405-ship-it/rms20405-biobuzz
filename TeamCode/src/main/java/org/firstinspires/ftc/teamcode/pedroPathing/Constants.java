@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.pedroPathing;
 
-import com.pedropathing.control.FilteredPIDFCoefficients;
 import com.pedropathing.control.PIDFCoefficients;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.FollowerConstants;
@@ -20,9 +19,7 @@ public class Constants {
             .mass(12.5)
             .forwardZeroPowerAcceleration(-44.12202128997451)
             .lateralZeroPowerAcceleration( -74.78853274359678)
-            .translationalPIDFCoefficients(new PIDFCoefficients(0.08, 0, 0.008, 0.03))
-            .headingPIDFCoefficients(new PIDFCoefficients(0.65, 0, 0.005, 0.03))
-            .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.05, 0, 0.005, 0.6, 0.2));
+            .translationalPIDFCoefficients(new PIDFCoefficients(0.08, 0, 0.02, 0.028));
     public static MecanumConstants driveConstants = new MecanumConstants()
             .maxPower(1)
             .rightFrontMotorName("frontRight")
@@ -45,13 +42,7 @@ public class Constants {
             .strafeEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD);
 
 
-    public static PathConstraints pathConstraints = new PathConstraints
-            (
-                    0.99,
-                    100,
-                    1,
-                    1
-            );
+    public static PathConstraints pathConstraints = new PathConstraints(0.99, 100, 1.6, 1);
 
 
     public static Follower createFollower(HardwareMap hardwareMap) {
