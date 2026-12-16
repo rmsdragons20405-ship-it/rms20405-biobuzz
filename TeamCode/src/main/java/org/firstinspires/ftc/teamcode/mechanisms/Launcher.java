@@ -7,13 +7,14 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 public class Launcher {
     private DcMotorEx launcher;
-    private DcMotor counterRoller;
+    private DcMotorEx counterRoller;
     public double launcherPower = -0.6;
 
     public Launcher(HardwareMap hardwareMap) {
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        counterRoller = hardwareMap.get(DcMotor.class, "counterRoller");
+        counterRoller = hardwareMap.get(DcMotorEx.class, "counterRoller");
+        counterRoller.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
     public void launcherOn() {
@@ -53,7 +54,6 @@ public class Launcher {
     public void setVelocity(double velocity) {
         launcher.setVelocity(velocity);
     }
-
 
     public double getVelocity() {
         return launcher.getVelocity();
