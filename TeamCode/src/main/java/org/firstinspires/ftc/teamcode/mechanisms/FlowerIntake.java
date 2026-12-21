@@ -10,9 +10,7 @@ public class FlowerIntake {
     public FlowerIntake(HardwareMap hwMap){
         FlowerIntake = hwMap.get(Servo.class, "ServoGate");
         }
-    public void FlowerDown(){
-        FlowerIntake.setPosition(0.25);
-    }
+
     public void FlowerUp(){
         FlowerIntake.setPosition(0);
     }
