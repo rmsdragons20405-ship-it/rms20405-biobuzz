@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.teamcode.mechanisms.FlowerIntake;
+import org.firstinspires.ftc.teamcode.mechanisms.Gate;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
 import org.firstinspires.ftc.teamcode.mechanisms.MecanumDrivetrain;
@@ -18,14 +19,15 @@ public class biobuzzTeleOpV1 extends OpMode {
     private Intake intakeMotor;
     private Transfer transferMotor;
     private Launcher launcherMotor, counterRoller;
+    private Gate gate;
 
     private boolean isLauncherRunning = false;
     public double highVelocity = 1140;
     public double lowVelocity = 900;
-    double LauncherP = 0.3;
-    double LauncherF = 13.5;
+    double LauncherP = 0.2;
+    double LauncherF = 4;
     double CounterP = 1;
-    double CounterF = 12;
+    double CounterF = 9;
 
     double[] stepSizes = {10.0, 1.0, 0.1, 0.01, 0.001};
     int stepIndex = 1;
@@ -39,6 +41,7 @@ public class biobuzzTeleOpV1 extends OpMode {
         transferMotor = new Transfer(hardwareMap);
         launcherMotor = new Launcher(hardwareMap);
         counterRoller = new Launcher(hardwareMap);
+        gate = new Gate(hardwareMap);
 
         PIDFCoefficients launcherpidfCoefficients = new PIDFCoefficients(LauncherP, 0, 0, LauncherF);
         launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, launcherpidfCoefficients);
@@ -128,6 +131,15 @@ public class biobuzzTeleOpV1 extends OpMode {
             transferMotor.transferOff();
         }
 
+        if(gamepad2.left_trigger_pressed) {
+            gate.gateClosed();
+        }
+
+        if(gamepad2.right_trigger_pressed) {
+            gate.gateOpen();
+        }
+
+
 
         PIDFCoefficients launcherpidfCoefficients = new PIDFCoefficients(LauncherP, 0, 0, LauncherF);
         launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, launcherpidfCoefficients);
@@ -150,14 +162,19 @@ public class biobuzzTeleOpV1 extends OpMode {
         double curCounterVel = counterRoller.getVelocity();
         double counterError = curTargetVelocity - curCounterVel;
 
+        double actualLVelo = -1 * curLauncherVel;
+        double actualCRVelo = -1 * curCounterVel;
+
+
+
         telemetry.addData("Target Velocity", "%.2f (G1 RB to toggle)", curTargetVelocity);
         telemetry.addData("Step Size", "%.4f (G1 LB to cycle)", stepSizes[stepIndex]);
         telemetry.addLine("--------------------------------");
-        telemetry.addData("Launcher Vel / Err", "%.2f / %.2f", curLauncherVel, launcherError);
+        telemetry.addData("Launcher Vel / Err", "%.2f / %.2f", actualLVelo, launcherError);
         telemetry.addData("Launcher P", "%.4f (D-Pad U/D)", LauncherP);
         telemetry.addData("Launcher F", "%.4f (D-Pad L/R)", LauncherF);
         telemetry.addLine("-----------------------------");
-        telemetry.addData("Counter Vel / Err", "%.2f / %.2f", curCounterVel, counterError);
+        telemetry.addData("Counter Vel / Err", "%.2f / %.2f", actualCRVelo, counterError);
         telemetry.addData("Counter P", "%.4f (Y/A)", CounterP);
         telemetry.addData("Counter F", "%.4f (B/X)", CounterF);
     }
