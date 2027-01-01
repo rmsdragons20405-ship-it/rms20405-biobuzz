@@ -11,9 +11,9 @@ public class Gate {
         gate=hardwareMap.get(Servo.class,"gate");
     }
     public void gateClosed(){
-        gate.setPosition(0.4);
+        gate.setPosition(1);
     }
     public void gateOpen(){
-        gate.setPosition(0.7);
+        gate.setPosition(0.85);
     }
 }
